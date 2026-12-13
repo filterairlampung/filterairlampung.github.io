@@ -1128,12 +1128,30 @@ main {
         height: 80px !important;
         background-color: #0b283d !important;
         display: flex !important;
-        justify-content: space-between !important;
+        justify-content: center !important;
         align-items: center !important;
-        padding: 0 40px !important;
+        padding: 0 28px !important;
         z-index: 9999 !important;
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15) !important;
         box-sizing: border-box !important;
+    }
+
+    .header-container {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 18px !important;
+        width: 100% !important;
+        max-width: 1240px !important;
+        height: 100% !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+    }
+
+    .logo-link {
+        flex-shrink: 0 !important;
+        display: flex !important;
+        align-items: center !important;
     }
 
     .site-header img,
@@ -1143,11 +1161,13 @@ main {
     }
 
     .main-nav {
-        position: fixed !important;
-        top: 0 !important;
-        left: 50% !important;
-        transform: translateX(-50%) !important;
-        height: 80px !important;
+        position: static !important;
+        top: auto !important;
+        left: auto !important;
+        transform: none !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        height: 100% !important;
         width: auto !important;
         background-color: transparent !important;
         display: flex !important;
@@ -1161,7 +1181,8 @@ main {
     .main-nav > ul.nav-menu {
         display: flex !important;
         flex-direction: row !important;
-        gap: 25px !important;
+        align-items: center !important;
+        gap: 24px !important;
         list-style: none !important;
         margin: 0 !important;
         padding: 0 !important;
@@ -1178,6 +1199,16 @@ main {
 
     .main-nav > ul.nav-menu > li > a:hover {
         color: #00a8e8 !important;
+    }
+
+    /* Cegah dropdown menu paling kanan (Info) terpotong di layar sempit */
+    .main-nav > ul.nav-menu > li:last-child > .dropdown-menu {
+        left: auto;
+        right: 0;
+    }
+
+    .site-header .btn-hubungi {
+        flex-shrink: 0 !important;
     }
 
     body {
@@ -1212,6 +1243,66 @@ main {
     .sub-dropdown-menu li:hover > a {
         background-color: #f0f8ff !important;
         color: #00a8e8 !important;
+    }
+}
+
+/* Header Desktop Layar Sempit / Tablet Landscape (769px - 1120px) */
+@media screen and (min-width: 769px) and (max-width: 1120px) {
+    .site-header,
+    header {
+        padding: 0 16px !important;
+    }
+
+    .header-container {
+        gap: 12px !important;
+    }
+
+    .site-header img,
+    .logo img {
+        max-width: 66px !important;
+    }
+
+    .main-nav > ul.nav-menu {
+        gap: 14px !important;
+    }
+
+    .main-nav > ul.nav-menu > li > a {
+        font-size: 0.86rem !important;
+    }
+
+    .site-header .btn-hubungi {
+        padding: 8px 14px !important;
+        font-size: 0.84rem !important;
+    }
+}
+
+/* Header Tablet Portrait Sempit (769px - 900px) */
+@media screen and (min-width: 769px) and (max-width: 900px) {
+    .site-header,
+    header {
+        padding: 0 10px !important;
+    }
+
+    .header-container {
+        gap: 8px !important;
+    }
+
+    .site-header img,
+    .logo img {
+        max-width: 56px !important;
+    }
+
+    .main-nav > ul.nav-menu {
+        gap: 9px !important;
+    }
+
+    .main-nav > ul.nav-menu > li > a {
+        font-size: 0.78rem !important;
+    }
+
+    .site-header .btn-hubungi {
+        padding: 7px 11px !important;
+        font-size: 0.78rem !important;
     }
 }
 

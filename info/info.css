@@ -115,7 +115,7 @@ main.info-main {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
     gap: 40px;
-    align-items: left;
+    align-items: center;
     box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
     border: 1px solid #eaeaea;
 }

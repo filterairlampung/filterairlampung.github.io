@@ -124,7 +124,7 @@ const petaIkonKategori = {
     "Tutup Galon": "fa-bottle-water",
     "Galon": "fa-jar",
     "Filter": "fa-filter",
-    "Segel": "fa-Certificate",
+    "Segel": "fa-certificate",
     "Kran": "fa-faucet-drip",
     "UV": "fa-lightbulb",
     "Housing": "fa-capsules",
