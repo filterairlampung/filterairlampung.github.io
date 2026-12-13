@@ -408,10 +408,16 @@ main {
     background: linear-gradient(to top, rgba(252, 253, 255, 1), rgba(252, 253, 255, 0.5));
 }
 
-.card-damiu { background-image: url('./images/bg-damiu.jpg'); }
-.card-filter { background-image: url('./images/bg-filter.jpg'); }
-.card-toko { background-image: url('./images/bg-toko.jpg'); }
-.card-tangki { background-image: url('./images/bg-tangki.jpg'); }
+.gateway-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    display: block;
+}
 
 .card-content {
     position: relative;
@@ -565,25 +571,26 @@ main {
 .glass-photo {
     height: 220px;
     border-radius: 12px;
-    background-size: cover;
-    background-position: center;
+    overflow: hidden;
+    background-color: #e9eff4;
     box-shadow: 0 4px 10px rgba(0,0,0,0.08);
     margin-bottom: 15px;
     position: relative;
 }
 
-.glass-photo.keruh {
-    background-image: url('images/air-kotor.jpg');
-}
-
-.glass-photo.jernih {
-    background-image: url('images/air-jernih.jpg');
+.glass-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
 }
 
 .badge-berhasil {
     position: absolute;
     top: 15px;
     right: 15px;
+    z-index: 2;
     background-color: #103A57;
     color: #FCFDFF;
     font-size: 0.8rem;
@@ -615,19 +622,21 @@ main {
 
 .branch-img {
     width: 140px;
+    min-height: 130px;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
     background-color: #e0e0e0;
 }
 
-.branch-img.korpri {
-    background-image: url('images/toko-korpri-sukarame.jpg');
-    background-size: cover;
-    background-position: center;
-}
-
-.branch-img.pringsewu {
-    background-image: url('images/toko-pringsewu.jpg');
-    background-size: cover;
-    background-position: center;
+.branch-img img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
 }
 
 .branch-info {
@@ -860,16 +869,22 @@ main {
 
 .portfolio-img {
     height: 200px;
-    background-size: cover;
-    background-position: center;
+    overflow: hidden;
+    background-color: #e9eff4;
 }
 
-.portfolio-img.porto1 { background-image: url('images/pemasangan-damiu-wayhalim.jpg'); }
-.portfolio-img.porto2 { background-image: url('images/filter-air-bandar-lampung.jpg'); }
-.portfolio-img.porto3 { background-image: url('images/pemasangan-tabung-media-pahoman.jpg'); }
-.portfolio-img.porto4 { background-image: url('images/pemasangan-damiu-pagelaran.jpg'); }
-.portfolio-img.porto5 { background-image: url('images/filter-air-untuk-sppg.jpg'); }
-.portfolio-img.porto6 { background-image: url('images/treatment-air-natar.jpg'); }
+.portfolio-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.portfolio-item:hover .portfolio-img img {
+    transform: scale(1.04);
+}
 
 .portfolio-item p {
     padding: 15px;
@@ -1632,4 +1647,216 @@ main {
     padding: 2px 6px;
     border-radius: 4px;
     font-weight: bold;
+}
+
+/* =========================================
+   GALERI MEDIA DETAIL & LIGHTBOX / VIDEO MODAL (RINGAN & CLICK-TO-PLAY)
+   ========================================= */
+.detail-page .img-utama {
+    cursor: zoom-in;
+}
+
+.media-gallery-strip {
+    display: none;
+    gap: 10px;
+    margin-top: 12px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+}
+
+.media-gallery-strip.has-items {
+    display: flex;
+}
+
+.media-gallery-strip:empty {
+    display: none;
+}
+
+.media-thumb {
+    position: relative;
+    flex: 0 0 74px;
+    width: 74px;
+    height: 60px;
+    padding: 0;
+    border: 2px solid #dce4ec;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #0b283d;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.media-thumb:hover,
+.media-thumb.active {
+    border-color: #00a8cc;
+    transform: translateY(-2px);
+}
+
+.media-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.media-play-badge {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(11, 40, 61, 0.45);
+    color: #ffffff;
+    font-size: 1.05rem;
+    pointer-events: none;
+}
+
+.porto-video-pill {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+    background: rgba(11, 40, 61, 0.88);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    pointer-events: none;
+}
+
+.media-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    background: rgba(7, 25, 38, 0.88);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.media-lightbox.active {
+    display: flex;
+}
+
+.media-lightbox-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 920px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.media-lightbox-close {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 100001;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    background: rgba(11, 40, 61, 0.92);
+    color: #ffffff;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.media-lightbox-close:hover {
+    background: #00a8cc;
+    transform: scale(1.06);
+}
+
+.media-lightbox-stage {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.media-lightbox-img {
+    max-width: 100%;
+    max-height: 78vh;
+    border-radius: 12px;
+    object-fit: contain;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    background: #0b283d;
+    display: block;
+}
+
+.media-lightbox-video-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 860px;
+    aspect-ratio: 16 / 9;
+    background: #000000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.media-lightbox-video-wrap.is-vertical {
+    max-width: 360px;
+    aspect-ratio: 9 / 16;
+    max-height: 78vh;
+}
+
+.media-lightbox-video-wrap video,
+.media-lightbox-video-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #000000;
+}
+
+.media-lightbox-caption {
+    color: #e6f3fa;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    max-width: 720px;
+    line-height: 1.45;
+}
+
+@media (max-width: 768px) {
+    .media-lightbox {
+        padding: 64px 14px 20px 14px;
+    }
+
+    .media-lightbox-close {
+        top: 12px;
+        right: 12px;
+        width: 44px;
+        height: 44px;
+    }
+
+    .media-lightbox-img {
+        max-height: 72vh;
+    }
+
+    .media-lightbox-video-wrap.is-vertical {
+        max-width: min(340px, 90vw);
+        max-height: 72vh;
+    }
 }

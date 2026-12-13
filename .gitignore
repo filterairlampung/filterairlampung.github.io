@@ -1,0 +1,7 @@
+# Folder drop file foto/video mentah dari HP (tidak pernah ikut ter-commit)
+_mentah/
+
+# File sistem operasi
+.DS_Store
+Thumbs.db
+desktop.ini

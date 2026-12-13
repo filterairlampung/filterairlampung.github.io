@@ -697,3 +697,324 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
 })();
+// ==========================================
+// 8. FITUR SHARE SOSMED & SALIN LINK TERPUSAT (HALAMAN DETAIL)
+// ==========================================
+window.copyKeClipboard = function(event) {
+    if (event && typeof event.preventDefault === 'function') {
+        event.preventDefault();
+    }
+    const urlSaatIni = window.location.href;
+    const tampilkanSukses = function() {
+        const pesan = document.getElementById('pesan-copy');
+        const tombol = document.getElementById('btn-copy-link');
+        if (pesan) pesan.style.display = 'block';
+        if (tombol) tombol.style.backgroundColor = '#28a745';
+        setTimeout(function() {
+            if (pesan) pesan.style.display = 'none';
+            if (tombol) tombol.style.backgroundColor = '#6c757d';
+        }, 3000);
+    };
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(urlSaatIni).then(tampilkanSukses).catch(function() {
+            alert('Gagal menyalin link. Silakan salin alamat dari bilah browser.');
+        });
+    } else {
+        try {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = urlSaatIni;
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            tampilkanSukses();
+        } catch (err) {
+            alert('Gagal menyalin link. Silakan salin alamat dari bilah browser.');
+        }
+    }
+};
+
+window.shareKeSosmed = function(platform) {
+    const url = encodeURIComponent(window.location.href);
+    const h1El = document.querySelector('main h1') || document.querySelector('h1');
+    const judulPaket = h1El ? h1El.textContent.trim().replace(/\s+/g, ' ') : '';
+    const isFilterPage = window.location.pathname.toLowerCase().includes('/filter-air/');
+    const prefix = judulPaket
+        ? `Cek ${judulPaket} dari Al-Kautsar Bumindo: `
+        : (isFilterPage
+            ? 'Cek Paket Filter Air Terbaik dari Al-Kautsar Bumindo: '
+            : 'Cek Paket Mesin DAMIU Terbaik dari Al-Kautsar Bumindo: ');
+    const teks = encodeURIComponent(prefix);
+    let shareLink = '';
+
+    if (platform === 'fb') { shareLink = 'https://www.facebook.com/sharer/sharer.php?u=' + url; }
+    else if (platform === 'wa') { shareLink = 'https://api.whatsapp.com/send?text=' + teks + '%0A' + url; }
+    else if (platform === 'x') { shareLink = 'https://twitter.com/intent/tweet?url=' + url + '&text=' + teks; }
+    else if (platform === 'tg') { shareLink = 'https://t.me/share/url?url=' + url + '&text=' + teks; }
+    else if (platform === 'pi') { shareLink = 'https://pinterest.com/pin/create/button/?url=' + url + '&description=' + teks; }
+    else if (platform === 'ig') {
+        alert("Instagram tidak mendukung fitur share link langsung dari website. Silakan klik tombol 'Copy Link' lalu tempelkan di DM atau IG Story Anda!");
+        return;
+    }
+
+    if (shareLink !== '') {
+        window.open(shareLink, 'popup', 'width=600,height=400');
+    }
+};
+// ==========================================
+// 9. GALERI MEDIA, LIGHTBOX FOTO, & CLICK-TO-PLAY VIDEO RINGAN
+// ==========================================
+document.addEventListener('DOMContentLoaded', function() {
+    const detailImg = document.querySelector('.detail-page .img-utama');
+    const galleryStrips = document.querySelectorAll('[data-media-gallery]');
+    const portoItems = document.querySelectorAll('.porto-item');
+
+    if (!detailImg && galleryStrips.length === 0 && portoItems.length === 0) {
+        return;
+    }
+
+    let lightboxEl = null;
+    let stageEl = null;
+    let captionEl = null;
+
+    function ensureLightbox() {
+        if (lightboxEl) return lightboxEl;
+
+        lightboxEl = document.createElement('div');
+        lightboxEl.id = 'alkautsar-media-lightbox';
+        lightboxEl.className = 'media-lightbox';
+        lightboxEl.setAttribute('role', 'dialog');
+        lightboxEl.setAttribute('aria-modal', 'true');
+        lightboxEl.setAttribute('aria-label', 'Pratinjau foto atau video');
+        lightboxEl.innerHTML = `
+            <button type="button" class="media-lightbox-close" aria-label="Tutup pratinjau">&times;</button>
+            <div class="media-lightbox-dialog">
+                <div class="media-lightbox-stage"></div>
+                <div class="media-lightbox-caption"></div>
+            </div>
+        `;
+        document.body.appendChild(lightboxEl);
+
+        stageEl = lightboxEl.querySelector('.media-lightbox-stage');
+        captionEl = lightboxEl.querySelector('.media-lightbox-caption');
+        const closeBtn = lightboxEl.querySelector('.media-lightbox-close');
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeLightbox);
+        }
+        lightboxEl.addEventListener('click', function(e) {
+            if (e.target === lightboxEl) {
+                closeLightbox();
+            }
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && lightboxEl && lightboxEl.classList.contains('active')) {
+                closeLightbox();
+            }
+        });
+
+        return lightboxEl;
+    }
+
+    function teardownMedia() {
+        if (!stageEl) return;
+        const videos = stageEl.querySelectorAll('video');
+        videos.forEach(function(vid) {
+            try {
+                vid.pause();
+                vid.removeAttribute('src');
+                vid.load();
+            } catch (err) {}
+        });
+        const iframes = stageEl.querySelectorAll('iframe');
+        iframes.forEach(function(frame) {
+            try {
+                frame.src = 'about:blank';
+            } catch (err) {}
+        });
+        stageEl.innerHTML = '';
+    }
+
+    function closeLightbox() {
+        teardownMedia();
+        if (lightboxEl) {
+            lightboxEl.classList.remove('active');
+        }
+        document.body.style.overflow = '';
+    }
+
+    function openImageLightbox(src, caption) {
+        if (!src) return;
+        ensureLightbox();
+        teardownMedia();
+
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = caption || 'Pratinjau foto Al-Kautsar';
+        img.className = 'media-lightbox-img';
+        stageEl.appendChild(img);
+
+        if (captionEl) {
+            captionEl.textContent = caption || '';
+            captionEl.style.display = caption ? 'block' : 'none';
+        }
+        lightboxEl.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function openVideoLightbox(opts) {
+        const videoSrc = opts && opts.videoSrc ? opts.videoSrc.trim() : '';
+        const youtubeId = opts && opts.youtubeId ? opts.youtubeId.trim() : '';
+        if (!videoSrc && !youtubeId) return;
+
+        ensureLightbox();
+        teardownMedia();
+
+        const wrap = document.createElement('div');
+        wrap.className = 'media-lightbox-video-wrap';
+        if (opts && (opts.ratio === 'vertical' || opts.ratio === '9:16')) {
+            wrap.classList.add('is-vertical');
+        }
+
+        if (youtubeId) {
+            const safeId = youtubeId.replace(/[^a-zA-Z0-9_-]/g, '');
+            const iframe = document.createElement('iframe');
+            iframe.src = `https://www.youtube-nocookie.com/embed/${safeId}?autoplay=1&rel=0`;
+            iframe.title = opts.caption || 'Video Al-Kautsar Filter Air';
+            iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen');
+            iframe.setAttribute('allowfullscreen', '');
+            wrap.appendChild(iframe);
+        } else {
+            const video = document.createElement('video');
+            video.src = videoSrc;
+            video.controls = true;
+            video.autoplay = true;
+            video.playsInline = true;
+            video.setAttribute('playsinline', '');
+            video.preload = 'metadata';
+            if (opts.poster) {
+                video.poster = opts.poster;
+            }
+            wrap.appendChild(video);
+        }
+
+        stageEl.appendChild(wrap);
+        if (captionEl) {
+            captionEl.textContent = (opts && opts.caption) ? opts.caption : '';
+            captionEl.style.display = (opts && opts.caption) ? 'block' : 'none';
+        }
+        lightboxEl.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    // Ekspos kontrol ringan di window untuk debugging/testing atau pemanggilan kustom
+    window.alkautsarLightbox = {
+        openImage: openImageLightbox,
+        openVideo: openVideoLightbox,
+        close: closeLightbox
+    };
+
+    // 1. Klik foto utama di halaman detail -> buka Lightbox Zoom
+    if (detailImg) {
+        if (!detailImg.getAttribute('title')) {
+            detailImg.setAttribute('title', 'Klik untuk memperbesar foto');
+        }
+        detailImg.addEventListener('click', function() {
+            const caption = this.getAttribute('data-caption') || this.getAttribute('alt') || '';
+            openImageLightbox(this.currentSrc || this.src, caption);
+        });
+    }
+
+    // 2. Strip galeri foto & video di halaman detail (otomatis tersembunyi jika <= 1 item)
+    galleryStrips.forEach(function(strip) {
+        const thumbs = strip.querySelectorAll('.media-thumb');
+        if (thumbs.length <= 1) {
+            strip.classList.remove('has-items');
+            return;
+        }
+        strip.classList.add('has-items');
+
+        thumbs.forEach(function(thumb) {
+            const videoSrc = thumb.getAttribute('data-video-src');
+            const youtubeId = thumb.getAttribute('data-youtube-id');
+            const isVideo = Boolean(videoSrc || youtubeId);
+
+            if (isVideo && !thumb.querySelector('.media-play-badge')) {
+                const badge = document.createElement('span');
+                badge.className = 'media-play-badge';
+                badge.setAttribute('aria-hidden', 'true');
+                badge.textContent = '▶';
+                thumb.appendChild(badge);
+            }
+
+            thumb.addEventListener('click', function() {
+                const thumbImg = thumb.querySelector('img');
+                const caption = thumb.getAttribute('data-caption') || (thumbImg ? thumbImg.alt : '');
+
+                if (isVideo) {
+                    openVideoLightbox({
+                        videoSrc: videoSrc,
+                        youtubeId: youtubeId,
+                        ratio: thumb.getAttribute('data-ratio') || '',
+                        poster: thumbImg ? thumbImg.src : '',
+                        caption: caption
+                    });
+                    return;
+                }
+
+                const nextSrc = thumb.getAttribute('data-full-src') || (thumbImg ? thumbImg.src : '');
+                if (detailImg && nextSrc) {
+                    detailImg.src = nextSrc;
+                    if (caption) {
+                        detailImg.alt = caption;
+                        detailImg.setAttribute('data-caption', caption);
+                    }
+                    thumbs.forEach(function(t) { t.classList.remove('active'); });
+                    thumb.classList.add('active');
+                } else if (nextSrc) {
+                    openImageLightbox(nextSrc, caption);
+                }
+            });
+        });
+    });
+
+    // 3. Galeri Portofolio (info/portofolio.html): Lightbox foto & Click-to-Play video
+    portoItems.forEach(function(item) {
+        const videoSrc = item.getAttribute('data-video-src');
+        const youtubeId = item.getAttribute('data-youtube-id');
+        const isVideo = Boolean(videoSrc || youtubeId);
+
+        if (isVideo && !item.querySelector('.porto-video-pill')) {
+            const pill = document.createElement('span');
+            pill.className = 'porto-video-pill';
+            pill.setAttribute('aria-hidden', 'true');
+            pill.textContent = '▶ Video';
+            item.appendChild(pill);
+        }
+
+        item.addEventListener('click', function() {
+            const img = item.querySelector('img');
+            const titleEl = item.querySelector('.porto-overlay h4');
+            const descEl = item.querySelector('.porto-overlay p');
+            const titleText = titleEl ? titleEl.textContent.trim() : '';
+            const descText = descEl ? descEl.textContent.trim() : '';
+            const caption = [titleText, descText].filter(Boolean).join(' — ') || (img ? img.alt : '');
+
+            if (isVideo) {
+                openVideoLightbox({
+                    videoSrc: videoSrc,
+                    youtubeId: youtubeId,
+                    ratio: item.getAttribute('data-ratio') || '',
+                    poster: img ? img.src : '',
+                    caption: caption
+                });
+            } else if (img) {
+                openImageLightbox(item.getAttribute('data-full-src') || img.currentSrc || img.src, caption);
+            }
+        });
+    });
+});
