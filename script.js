@@ -626,6 +626,9 @@ document.addEventListener("DOMContentLoaded", function() {
         if (linkEl.classList.contains('float-wa')) {
             return 'floating_wa';
         }
+        if (linkEl.classList.contains('btn-order-flow-wa') || linkEl.closest('.order-flow-section')) {
+            return 'order_flow_cta';
+        }
         if (linkEl.closest('.hero-buttons') || linkEl.closest('.hero-section')) {
             return 'hero_cta';
         }

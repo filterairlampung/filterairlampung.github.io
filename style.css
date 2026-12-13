@@ -1860,3 +1860,218 @@ main {
         max-height: 72vh;
     }
 }
+
+/* =========================================
+   POSISI CROP PRESISI FOTO BARU (OBJECT-POSITION)
+   ========================================= */
+.gateway-bg-img.pos-damiu-card { object-position: center 22%; }
+.portfolio-img img.pos-porto-instalasi,
+.porto-item img.pos-porto-instalasi { object-position: center 62%; }
+.portfolio-img img.pos-porto-gading,
+.porto-item img.pos-porto-gading { object-position: center 45%; }
+.portfolio-img img.pos-porto-waykanan,
+.porto-item img.pos-porto-waykanan { object-position: center 58%; }
+.portfolio-img img.pos-porto-ritel,
+.porto-item img.pos-porto-ritel { object-position: center 45%; }
+
+/* =========================================
+   KOMPONEN ALUR PEMESANAN (5 LANGKAH — DAMIU & FILTER AIR)
+   ========================================= */
+.order-flow-section {
+    max-width: 1200px;
+    margin: 50px auto 0 auto;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+.katalog-main .order-flow-section {
+    margin: 30px auto 20px auto;
+    padding: 0 15px;
+}
+
+.order-flow-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 5px solid #00a8cc;
+    border-radius: 16px;
+    padding: 36px 32px;
+    box-shadow: 0 8px 28px rgba(11, 40, 61, 0.06);
+    text-align: center;
+}
+
+.order-flow-header {
+    margin-bottom: 28px;
+}
+
+.order-flow-badge {
+    display: inline-block;
+    background: #e6f7fb;
+    color: #0b283d;
+    border: 1px solid #bae6fd;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 10px;
+}
+
+.order-flow-header h2 {
+    color: #0b283d;
+    font-size: 1.65rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.order-flow-header p {
+    color: #555;
+    font-size: 0.96rem;
+    max-width: 660px;
+    margin: 0 auto;
+    line-height: 1.55;
+}
+
+.order-flow-steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    padding: 0;
+    margin: 0 0 28px 0;
+}
+
+.order-step {
+    background: #f8fbfe;
+    border: 1px solid #e2ecf4;
+    border-radius: 12px;
+    padding: 20px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.order-step:hover {
+    transform: translateY(-4px);
+    border-color: #00a8cc;
+}
+
+.step-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0b283d 0%, #00a8cc 100%);
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(0, 168, 204, 0.28);
+}
+
+.step-body h3 {
+    color: #0b283d;
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+    line-height: 1.3;
+}
+
+.step-body p {
+    color: #555;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.order-flow-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-order-flow-wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: #25D366;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 13px 28px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 800;
+    box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35);
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-order-flow-wa:hover {
+    background-color: #1ebe5d;
+    transform: translateY(-2px);
+}
+
+.order-flow-note {
+    font-size: 0.82rem;
+    color: #64748b;
+}
+
+@media (max-width: 992px) {
+    .order-flow-steps {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .order-flow-section,
+    .katalog-main .order-flow-section {
+        margin-top: 30px;
+        padding: 0 10px;
+    }
+
+    .order-flow-card {
+        padding: 24px 16px;
+        border-radius: 14px;
+    }
+
+    .order-flow-header h2 {
+        font-size: 1.35rem;
+    }
+
+    .order-flow-header p {
+        font-size: 0.88rem;
+    }
+
+    .order-flow-steps {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .order-step {
+        flex-direction: row;
+        align-items: flex-start;
+        text-align: left;
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .step-num {
+        width: 34px;
+        height: 34px;
+        font-size: 0.92rem;
+    }
+
+    .btn-order-flow-wa {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 0.94rem;
+        box-sizing: border-box;
+    }
+}
