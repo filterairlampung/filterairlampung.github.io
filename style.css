@@ -16,7 +16,7 @@ html {
 
 /* 2. Warna latar belakang utama (Foto Toko dengan Transparansi) */
 body {
-    background: linear-gradient(rgba(252, 253, 255, 0.85), rgba(252, 253, 255, 0.85)), url('images/Toko-Korpri.jpeg');
+    background: linear-gradient(rgba(252, 253, 255, 0.85), rgba(252, 253, 255, 0.85)), url('images/toko-korpri.jpg');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -264,7 +264,7 @@ main {
 /* Hero Section */
 .hero-section {
     position: relative;
-    background: linear-gradient(135deg, rgba(16, 58, 87, 0.95) 0%, rgba(11, 37, 56, 0.95) 100%), url('images/Toko-Pringsewu.jpg');
+    background: linear-gradient(135deg, rgba(16, 58, 87, 0.95) 0%, rgba(11, 37, 56, 0.95) 100%), url('images/toko-pringsewu.jpg');
     background-size: cover;
     background-position: center;
     padding: 50px 25px 150px 25px;
@@ -408,10 +408,10 @@ main {
     background: linear-gradient(to top, rgba(252, 253, 255, 1), rgba(252, 253, 255, 0.5));
 }
 
-.card-damiu { background-image: url('./images/bg-damiu.jpg.jpg'); }
-.card-filter { background-image: url('./images/bg-filter.jpg.jpg'); }
+.card-damiu { background-image: url('./images/bg-damiu.jpg'); }
+.card-filter { background-image: url('./images/bg-filter.jpg'); }
 .card-toko { background-image: url('./images/bg-toko.jpg'); }
-.card-tangki { background-image: url('./images/bg-tangki.jpg.jpeg'); }
+.card-tangki { background-image: url('./images/bg-tangki.jpg'); }
 
 .card-content {
     position: relative;
@@ -573,11 +573,11 @@ main {
 }
 
 .glass-photo.keruh {
-    background-image: url('images/Air-Kotor.jpg');
+    background-image: url('images/air-kotor.jpg');
 }
 
 .glass-photo.jernih {
-    background-image: url('images/Air-Jernih.jpg');
+    background-image: url('images/air-jernih.jpg');
 }
 
 .badge-berhasil {
@@ -619,13 +619,13 @@ main {
 }
 
 .branch-img.korpri {
-    background-image: url('images/Toko-Korpri-Sukarame.jpeg');
+    background-image: url('images/toko-korpri-sukarame.jpg');
     background-size: cover;
     background-position: center;
 }
 
 .branch-img.pringsewu {
-    background-image: url('images/Toko-Pringsewu.jpg');
+    background-image: url('images/toko-pringsewu.jpg');
     background-size: cover;
     background-position: center;
 }
@@ -864,12 +864,12 @@ main {
     background-position: center;
 }
 
-.portfolio-img.porto1 { background-image: url('images/Pemasangan-DAMIU-WayHalim.jpg'); }
-.portfolio-img.porto2 { background-image: url('images/Filter-Air-Bandar-Lampung.jpg'); }
-.portfolio-img.porto3 { background-image: url('images/Pemasangan-Tabung-Media-Pahoman.jpg'); }
-.portfolio-img.porto4 { background-image: url('images/Pemasangan-DAMIU-Pagelaran.jpg'); }
-.portfolio-img.porto5 { background-image: url('images/Filter-Air-untuk-SPPG.jpg'); }
-.portfolio-img.porto6 { background-image: url('images/Treatment-Air-Natar.jpg'); }
+.portfolio-img.porto1 { background-image: url('images/pemasangan-damiu-wayhalim.jpg'); }
+.portfolio-img.porto2 { background-image: url('images/filter-air-bandar-lampung.jpg'); }
+.portfolio-img.porto3 { background-image: url('images/pemasangan-tabung-media-pahoman.jpg'); }
+.portfolio-img.porto4 { background-image: url('images/pemasangan-damiu-pagelaran.jpg'); }
+.portfolio-img.porto5 { background-image: url('images/filter-air-untuk-sppg.jpg'); }
+.portfolio-img.porto6 { background-image: url('images/treatment-air-natar.jpg'); }
 
 .portfolio-item p {
     padding: 15px;

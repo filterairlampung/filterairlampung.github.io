@@ -251,7 +251,7 @@ ul.dropdown-menu li a:active,
    ========================================= */
 .hero-section {
     position: relative !important;
-    background: linear-gradient(135deg, rgba(16, 58, 87, 0.95) 0%, rgba(11, 37, 56, 0.95) 100%), url('images/Air-Jernih.jpg') !important;
+    background: linear-gradient(135deg, rgba(16, 58, 87, 0.95) 0%, rgba(11, 37, 56, 0.95) 100%), url('images/air-jernih.jpg') !important;
     background-size: cover !important;
     background-position: center !important;
     width: calc(100% + 30px) !important;
