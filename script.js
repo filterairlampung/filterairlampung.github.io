@@ -289,6 +289,16 @@ document.addEventListener("DOMContentLoaded", function() {
 
             const urlWA = `https://wa.me/${NOMOR_WA_ADMIN}?text=${encodeURIComponent(pesanWA)}`;
             
+            // Lacak konversi Lead sebelum alert / membuka WhatsApp
+            if (typeof window.trackWAConversion === "function") {
+                window.trackWAConversion({
+                    eventType: "lead",
+                    content_name: `Form Konsultasi - ${kebutuhan}`,
+                    content_category: "Beranda",
+                    cta_location: "consultation_form"
+                });
+            }
+
             // Berikan sedikit jeda sukses lalu buka WhatsApp
             alert("Terima kasih! Data Anda telah tercatat dan pengingat aktif. Anda akan diarahkan ke WhatsApp Admin.");
             window.open(urlWA, "_blank");
@@ -538,3 +548,116 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
 });
+// ==========================================
+// 7. PELACAKAN KONVERSI WHATSAPP TERPUSAT (META PIXEL & GA4)
+// ==========================================
+(function() {
+    let lastWaTrackAt = 0;
+    const WA_COOLDOWN_MS = 1000;
+
+    function detectContentCategory() {
+        const path = window.location.pathname.toLowerCase();
+        if (path.includes('/damiu/')) return 'DAMIU';
+        if (path.includes('/filter-air/')) return 'Filter Air';
+        if (path.includes('/tangki/')) return 'Air Tangki';
+        if (path.includes('/toko/')) return 'Toko Retail';
+        if (path.includes('/info/')) return 'Info';
+        return 'Beranda';
+    }
+
+    function detectContentName(triggerEl) {
+        if (triggerEl && typeof triggerEl.closest === 'function') {
+            const card = triggerEl.closest('.paket-card');
+            if (card) {
+                const cardTitle = card.querySelector('h3');
+                if (cardTitle && cardTitle.textContent.trim()) {
+                    return cardTitle.textContent.trim().replace(/\s+/g, ' ');
+                }
+            }
+        }
+        const h1 = document.querySelector('main h1') || document.querySelector('h1');
+        if (h1 && h1.textContent.trim()) {
+            return h1.textContent.trim().replace(/\s+/g, ' ');
+        }
+        return (document.title || 'Al-Kautsar Filter Air').trim();
+    }
+
+    function detectCtaLocation(linkEl) {
+        if (!linkEl) return 'wa_link';
+        if (linkEl.classList.contains('btn-hubungi') || linkEl.closest('.site-header')) {
+            return 'header_button';
+        }
+        if (linkEl.classList.contains('float-wa')) {
+            return 'floating_wa';
+        }
+        if (linkEl.closest('.hero-buttons') || linkEl.closest('.hero-section')) {
+            return 'hero_cta';
+        }
+        if (linkEl.classList.contains('btn-pesan-wa')) {
+            return 'detail_primary_cta';
+        }
+        if (linkEl.classList.contains('btn-wa') || linkEl.closest('.paket-card')) {
+            return 'catalog_card_cta';
+        }
+        return 'wa_link';
+    }
+
+    window.trackWAConversion = function(options) {
+        const now = Date.now();
+        if (now - lastWaTrackAt < WA_COOLDOWN_MS) {
+            return false;
+        }
+        lastWaTrackAt = now;
+
+        const opts = options || {};
+        const isLead = String(opts.eventType || 'contact').toLowerCase() === 'lead';
+        const contentName = opts.content_name || detectContentName(opts.element);
+        const contentCategory = opts.content_category || detectContentCategory();
+        const ctaLocation = opts.cta_location || (isLead ? 'wa_form' : detectCtaLocation(opts.element));
+
+        const baseParams = {
+            content_name: contentName,
+            content_category: contentCategory,
+            cta_location: ctaLocation
+        };
+
+        const hasValue = typeof opts.value === 'number' && !isNaN(opts.value) && opts.value > 0;
+        if (hasValue) {
+            baseParams.value = opts.value;
+            baseParams.currency = opts.currency || 'IDR';
+        }
+
+        // Meta Pixel: Contact (klik WA) atau Lead (form / checkout toko)
+        try {
+            if (typeof window.fbq === 'function') {
+                window.fbq('track', isLead ? 'Lead' : 'Contact', Object.assign({}, baseParams));
+            }
+        } catch (err) {
+            console.warn('Meta Pixel tracking gagal:', err);
+        }
+
+        // GA4: whatsapp_click (klik WA) atau generate_lead (form / checkout toko)
+        try {
+            if (typeof window.gtag === 'function') {
+                const gaParams = Object.assign({}, baseParams, { transport_type: 'beacon' });
+                window.gtag('event', isLead ? 'generate_lead' : 'whatsapp_click', gaParams);
+            }
+        } catch (err) {
+            console.warn('GA4 tracking gagal:', err);
+        }
+
+        return true;
+    };
+
+    // Tangkap seluruh klik tautan WhatsApp (wa.me) secara terpusat
+    document.addEventListener('click', function(e) {
+        if (!e.target || typeof e.target.closest !== 'function') return;
+        const waLink = e.target.closest('a[href*="wa.me"]');
+        if (!waLink) return;
+
+        window.trackWAConversion({
+            eventType: 'contact',
+            element: waLink
+        });
+    });
+})();

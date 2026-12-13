@@ -880,6 +880,17 @@ function kirimPesananKeWhatsApp() {
     pesan += `----------------------------------\n\n`;
     pesan += `Mohon info ketersediaan stok dan rincian pembayarannya. Terima kasih!`;
 
+    if (typeof window.trackWAConversion === "function") {
+        window.trackWAConversion({
+            eventType: "lead",
+            content_name: `Checkout Toko (${keranjang.length} item)`,
+            content_category: "Toko Retail",
+            cta_location: "toko_cart_checkout",
+            value: grandTotal,
+            currency: "IDR"
+        });
+    }
+
     const waUrl = `https://wa.me/${NOMOR_WA_ADMIN}?text=${encodeURIComponent(pesan)}`;
     window.open(waUrl, "_blank");
 }

@@ -33,12 +33,6 @@
 
     gtag('config', 'G-0VTE2E6GJ1');
     </script>
-    <!-- Google tag (gtag.js) event -->
-    <script>
-    gtag('event', 'ads_conversion_Pembelian_1', {
-        // <event_parameters>
-    });
-    </script>
     <!-- Meta Pixel Code -->
     <script>
     !function(f,b,e,v,n,t,s)
@@ -295,7 +289,7 @@
     </a>
 
     <!-- Memanggil Script Induk (Header & Footer) -->
-    <script src="../script.js"></script>
+    <script src="../script.js?v=3"></script>
 
     <!-- SCRIPT KHUSUS PENGIRIMAN FORM TANGKI KE WHATSAPP -->
     <script>
@@ -326,6 +320,15 @@
                     pesanWA += `• *Posisi Penampungan:* ${posisi}\n`;
                     pesanWA += `• *Alamat Lengkap:* ${lokasi}\n\n`;
                     pesanWA += `Mohon informasi estimasi biaya pengiriman ke lokasi saya dan jadwal pengantarannya. Terima kasih!`;
+
+                    if (typeof window.trackWAConversion === "function") {
+                        window.trackWAConversion({
+                            eventType: "lead",
+                            content_name: `Pesan Air Tangki ${kapasitas}`,
+                            content_category: "Air Tangki",
+                            cta_location: "tangki_order_form"
+                        });
+                    }
 
                     const nomorTujuan = "6287811556037";
                     const urlWA = `https://wa.me/${nomorTujuan}?text=${encodeURIComponent(pesanWA)}`;
